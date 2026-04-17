@@ -12,6 +12,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { NoteCard } from "@/components/NoteCard";
+import { NoteModal } from "@/components/NoteModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -46,6 +47,10 @@ export default function DashboardPage() {
 
   const [showNewNote, setShowNewNote] = useState(false);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [selectedNote, setSelectedNote] = useState<{
+    id: number; title: string; content: string; status: string;
+    colorIndex: number; viewCount: number; authorName?: string | null; createdAt: string;
+  } | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newContent, setNewContent] = useState("");
   const [newStatus, setNewStatus] = useState<"public" | "draft">("draft");
@@ -128,6 +133,8 @@ export default function DashboardPage() {
   };
 
   return (
+    <>
+    <NoteModal note={selectedNote} onClose={() => setSelectedNote(null)} />
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -202,6 +209,7 @@ export default function DashboardPage() {
               viewCount={note.viewCount}
               createdAt={note.createdAt}
               showActions
+              onClick={() => setSelectedNote(note)}
               onEdit={(id) => setLocation(`/note/${id}/edit`)}
               onDelete={(id) => setDeleteId(id)}
               onToggleStatus={handleToggleStatus}
@@ -307,5 +315,6 @@ export default function DashboardPage() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+    </>
   );
 }

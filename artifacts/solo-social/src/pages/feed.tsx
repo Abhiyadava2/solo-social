@@ -8,11 +8,24 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { NoteCard } from "@/components/NoteCard";
+import { NoteModal } from "@/components/NoteModal";
 import { Button } from "@/components/ui/button";
 import { Globe, Users, Eye } from "lucide-react";
 
+type FeedNote = {
+  id: number;
+  title: string;
+  content: string;
+  status: string;
+  colorIndex: number;
+  viewCount: number;
+  authorName?: string | null;
+  createdAt: string;
+};
+
 export default function FeedPage() {
   const [page, setPage] = useState(1);
+  const [selectedNote, setSelectedNote] = useState<FeedNote | null>(null);
   const recordView = useRecordNoteView();
 
   const { data: feed, isLoading } = useGetPublicFeed(
@@ -29,6 +42,8 @@ export default function FeedPage() {
   };
 
   return (
+    <>
+    <NoteModal note={selectedNote} onClose={() => setSelectedNote(null)} />
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-foreground mb-1">Public Feed</h1>
@@ -89,6 +104,7 @@ export default function FeedPage() {
                   viewCount={note.viewCount}
                   authorName={note.authorName}
                   createdAt={note.createdAt}
+                  onClick={() => setSelectedNote(note)}
                 />
               </div>
             ))}
@@ -126,5 +142,6 @@ export default function FeedPage() {
         </div>
       )}
     </div>
+    </>
   );
 }
