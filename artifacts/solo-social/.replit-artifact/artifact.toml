@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Solo Social"
+version = "1.0.0"
+id = "artifacts/solo-social"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19486
+
+[services.development]
+run = "pnpm --filter @workspace/solo-social run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/solo-social", "run", "build" ]
+publicDir = "artifacts/solo-social/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19486"
+BASE_PATH = "/"
