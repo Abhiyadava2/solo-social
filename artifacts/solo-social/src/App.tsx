@@ -15,6 +15,7 @@ import DashboardPage from "@/pages/dashboard";
 import EditNotePage from "@/pages/edit-note";
 import FeedPage from "@/pages/feed";
 import SettingsPage from "@/pages/settings";
+import PrivacyPage from "@/pages/privacy";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -55,6 +56,7 @@ function Router() {
       <Route path="/feed" component={FeedPage} />
       <Route path="/settings" component={SettingsPage} />
       <Route path="/note/:id/edit" component={EditNotePage} />
+      <Route path="/privacy" component={PrivacyPage} />
       <Route component={NotFound} />
     </Switch>
   );

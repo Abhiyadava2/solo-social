@@ -85,6 +85,15 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <footer className="border-t border-border py-8">
+        <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+          <div>© {new Date().getFullYear()} Solo Social</div>
+          <Link href="/privacy" className="hover:text-foreground transition-colors" data-testid="link-privacy">
+            Privacy Policy
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
